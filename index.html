@@ -8,7 +8,22 @@
 </head>
 <body>
     <div class="container">
-        <h1>Will you be my Valentine,Vakeel sahiba? 💌</h1>
+        <h1>Will you be my Valentine, Vakeel sahiba? 💌</h1>
+       <p>I promise bad jokes, good coffee & soft chaos 🌸</p>
+
+        <div style="margin-top:20px;">
+  <iframe width="300" height="80"
+    src="https://www.youtube.com/embed/2H0uXo0Hq9M?autoplay=1&loop=1&playlist=2H0uXo0Hq9M"
+    title="Iraaday"
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+  <p style="font-size:12px; opacity:0.6;">🎧 tap to play</p>
+</div>
+        <button onclick="playSong()">▶ play our song</button>
+
+
         <div class="buttons">
             <button class="yes-button" onclick="handleYesClick()">Yes</button>
             <button class="no-button" onclick="handleNoClick()">No</button>
@@ -18,5 +33,11 @@
         </div>
     </div>
     <script src="script.js"></script>
+    <script>
+function playSong() {
+  window.open("https://www.youtube.com/watch?v=2H0uXo0Hq9M", "_blank");
+}
+</script>
+
 </body>
 </html>
