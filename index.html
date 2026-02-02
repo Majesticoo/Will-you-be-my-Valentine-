@@ -1,43 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Will You Be My Valentine?</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #ffffff;
+      color: #333;
+      position: absolute;
+    }
+  </style>
 </head>
+
 <body>
-    <div class="container">
-        <h1>Will you be my Valentine, Vakeel sahiba? 💌</h1>
-       <p>I promise bad jokes, good coffee & soft chaos 🌸</p>
 
-        <div style="margin-top:20px;">
-  <iframe width="300" height="80"
-    src="https://youtu.be/Qwm6BSGrOq0?si=ciO896cvHFpfCBKdautoplay=1&loop=1&playlist=2H0uXo0Hq9M"
-    title="Iraaday"
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
-  <p style="font-size:12px; opacity:0.6;">🎧 tap to play</p>
-</div>
-        <button onclick="playSong()">▶ play our song</button>
+  <div id="content">
+    <h1>Will you be my Valentine, Vakeel Sahiba? 💖</h1>
+    <p>
+      Thoda sa awkward hoon,<br>
+      thoda sa sincere…<br>
+      par yeh sawaal dil se hai 🌸
+    </p>
 
+    <button id="yes" onclick="yesClicked()">YES 💘</button>
+    <button id="no" onmouseover="moveNo()">NO 😤</button>
+  </div>
 
-        <div class="buttons">
-            <button class="yes-button" onclick="handleYesClick()">Yes</button>
-            <button class="no-button" onclick="handleNoClick()">No</button>
+  <script>
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="text-align:center;">
+          <h1 style="font-size:48px;">YAYYYY ❤️🥹</h1>
+
+          <iframe width="320" height="180"
+            src="https://www.youtube.com/embed/kfX9n_G7r6g?autoplay=1"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+          </iframe>
+
+          <p style="font-size:20px; margin-top:20px;">
+            Now you’re officially my Valentine 🌹
+          </p>
+
+          <p style="font-size:14px; opacity:0.6;">
+            (this song felt like us)
+          </p>
         </div>
-        <div class="gif_container">
-            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/VM1fcpu2bKs1e2Kdbj/giphy.gif" alt="Cute GIF">
-        </div>
-    </div>
-    <script src="script.js"></script>
-    <script>
-function playSong() {
-  window.open("https://www.youtube.com/watch?v=2H0uXo0Hq9M", "_blank");
-}
-</script>
+      `;
+    }
+  </script>
 
 </body>
 </html>
